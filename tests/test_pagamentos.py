@@ -19,7 +19,7 @@ def test_calcular_desconto():
 
 def test_aplicar_juros_atraso():
     # Arrange
-    valor_pago = 100
+    valor_pago = 100.0
     dias_atraso = 5
     dias_ok = 0
     
@@ -28,34 +28,49 @@ def test_aplicar_juros_atraso():
     resultado_sem_atraso = aplicar_juros_atraso(valor_pago, dias_ok)
     
     # Assert
-    # TODO: Corrigir o erro matemático abaixo (Juros simples de 1% ao dia)
-    # 100 + (100 * 0.01 * 5) deveria ser 105.0, não 150.0
-    assert resultado_com_atraso == 150.0   # BUG INTENCIONAL
+    assert resultado_com_atraso == 105.0 
     assert resultado_sem_atraso == 100.0
 
-def test_validar_metodo_pagamento():
-    """
-    MISSÃO: Implementar testes para validar_metodo_pagamento.
-    Use a estrutura AAA (Arrange, Act, Assert).
-    Dica: Teste pelo menos um método aceito (ex: 'pix') e um rejeitado (ex: 'cheque').
-    """
+def test_validar_metodo_pagamento_aceitos():
     # Arrange
+    metodo_1 = "pix"
+    metodo_2 = "boleto"
     
     # Act
+    resultado_1 = validar_metodo_pagamento(metodo_1)
+    resultado_2 = validar_metodo_pagamento(metodo_2)
     
     # Assert
-    pass
+    assert resultado_1 is True
+    assert resultado_2 is True
+def test_validar_metodo_pagamento_rejeitado():
+    # Arrange
+    metodo_invalido = "cheque"
+    
+    # Act
+    resultado = validar_metodo_pagamento(metodo_invalido)
+    
+    # Assert
+    assert resultado is False
 
-def test_processar_reembolso():
-    """
-    MISSÃO: Implementar testes para processar_reembolso.
-    Use a estrutura AAA (Arrange, Act, Assert).
-    Dica: Teste o cenário de reembolso válido e o cenário de erro (-1).
-    BÔNUS: Teste o valor limite (reembolso == valor_pago).
-    """
+def test_processar_reembolso_limite_exato():
     # Arrange
+    valor_pago = 200.00
+    valor_reembolso = 200.00
     
     # Act
+    resultado = processar_reembolso(valor_pago, valor_reembolso)
     
     # Assert
-    pass
+    assert resultado != -1  # Caso de Valor Limite
+
+def test_processar_reembolso_estouro_fronteira():
+    # Arrange
+    valor_pago = 200.00
+    valor_reembolso = 201.00
+    
+    # Act
+    resultado = processar_reembolso(valor_pago, valor_reembolso)
+    
+    # Assert
+    assert resultado == -1  # Caso de Valor Limite
